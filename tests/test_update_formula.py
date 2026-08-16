@@ -4,6 +4,7 @@ import tempfile
 import unittest
 import urllib.parse
 from pathlib import Path
+from unittest import mock
 
 from scripts import update_formula
 
@@ -33,6 +34,38 @@ class FixtureClient:
 
 
 class UpdateFormulaTest(unittest.TestCase):
+    def test_github_client_authenticates_when_workflow_token_is_available(self):
+        class Response:
+            headers = {}
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return None
+
+            def read(self, _limit):
+                return b"ok"
+
+        captured = []
+
+        def open_request(request, timeout):
+            captured.append((request, timeout))
+            return Response()
+
+        with mock.patch.dict("os.environ", {"GITHUB_TOKEN": "test-token"}), mock.patch(
+            "urllib.request.urlopen", side_effect=open_request
+        ):
+            self.assertEqual(
+                update_formula.GitHubClient()._request(
+                    "https://example.com/release", "application/json", 100
+                ),
+                b"ok",
+            )
+
+        self.assertEqual(captured[0][0].get_header("Authorization"), "Bearer test-token")
+        self.assertEqual(captured[0][1], 30)
+
     def test_semantic_version_order_is_numeric(self):
         self.assertGreater(
             update_formula.semantic_version_key("0.10.0"),

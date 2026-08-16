@@ -57,13 +57,17 @@ class GitHubClient:
     """Small, unauthenticated GitHub client for a public source repository."""
 
     def _request(self, url: str, accept: str, max_bytes: int) -> bytes:
+        headers = {
+            "Accept": accept,
+            "User-Agent": USER_AGENT,
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+        token = os.environ.get("GITHUB_TOKEN")
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
         request = urllib.request.Request(
             url,
-            headers={
-                "Accept": accept,
-                "User-Agent": USER_AGENT,
-                "X-GitHub-Api-Version": "2022-11-28",
-            },
+            headers=headers,
         )
         try:
             with urllib.request.urlopen(request, timeout=30) as response:

@@ -35,4 +35,5 @@ version, the repository-owned generator:
 
 The workflow uses only an official, commit-pinned `actions/checkout` action.
 Its built-in `GITHUB_TOKEN` has `contents: write` permission only in this tap,
-and no personal access token or cross-repository write credential is used.
+uses authenticated read access for the public upstream release, and no personal
+access token or cross-repository write credential is used.
