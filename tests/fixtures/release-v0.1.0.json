@@ -1,0 +1,31 @@
+{
+  "tag_name": "v0.1.0",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "checksums.txt",
+      "browser_download_url": "https://github.com/lexyurk/garmin-cli/releases/download/v0.1.0/checksums.txt"
+    },
+    {
+      "name": "garmin-cli_0.1.0_darwin_amd64.tar.gz",
+      "browser_download_url": "https://github.com/lexyurk/garmin-cli/releases/download/v0.1.0/garmin-cli_0.1.0_darwin_amd64.tar.gz"
+    },
+    {
+      "name": "garmin-cli_0.1.0_darwin_arm64.tar.gz",
+      "browser_download_url": "https://github.com/lexyurk/garmin-cli/releases/download/v0.1.0/garmin-cli_0.1.0_darwin_arm64.tar.gz"
+    },
+    {
+      "name": "garmin-cli_0.1.0_linux_amd64.tar.gz",
+      "browser_download_url": "https://github.com/lexyurk/garmin-cli/releases/download/v0.1.0/garmin-cli_0.1.0_linux_amd64.tar.gz"
+    },
+    {
+      "name": "garmin-cli_0.1.0_linux_arm64.tar.gz",
+      "browser_download_url": "https://github.com/lexyurk/garmin-cli/releases/download/v0.1.0/garmin-cli_0.1.0_linux_arm64.tar.gz"
+    },
+    {
+      "name": "garmin-cli_0.1.0_windows_amd64.zip",
+      "browser_download_url": "https://github.com/lexyurk/garmin-cli/releases/download/v0.1.0/garmin-cli_0.1.0_windows_amd64.zip"
+    }
+  ]
+}

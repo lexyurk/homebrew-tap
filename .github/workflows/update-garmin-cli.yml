@@ -1,0 +1,46 @@
+name: Update garmin-cli formula
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-garmin-cli-formula
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out tap
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Test formula generator
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Generate formula from latest stable release
+        id: update
+        run: |
+          python3 scripts/update_formula.py
+          if test -z "$(git status --porcelain -- Formula/garmin-cli.rb)"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit version update
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git diff --check
+          git add -- Formula/garmin-cli.rb
+          git diff --cached --check
+          version="$(awk -F '"' '/^  version / { print $2 }' Formula/garmin-cli.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update garmin-cli formula to ${version}"
+          git push
